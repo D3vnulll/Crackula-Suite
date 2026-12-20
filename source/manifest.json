@@ -1,0 +1,27 @@
+{
+  "selection": [
+    "crypt",
+    "faces",
+    "pet",
+    "clock",
+    "health",
+    "battery",
+    "flatline"
+  ],
+  "sha256": {
+    "CONTENTS.md": "1e12e7ed8de81cf0b2cd707db47863211322968b78ce60dbfd34a6a8d0cdaf62",
+    "COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "SETUP.md": "bda2f4fc5aa1ec91656553c95e51e8b433a91cf21438d932a1414c5cd3ddc436",
+    "__main__.py": "41fab7a48f805fd818c4babbcfe7efae3aa3fa6642c3cc140785d6d16b6cb297",
+    "payload/crackula_battery.py": "4b1d30782cfb941dfb72ed2b2105892f464d1630f94c0e6ad331fbfa651ff440",
+    "payload/crackula_clock.py": "cc114551f1786647520de67b3d60ea44422e180653c2a2e623d3b0047547b94c",
+    "payload/crackula_crypt.py": "e31c4906e3eed6315f022c24fbf852a3075dc2c998ac4a7198deed1402f66c51",
+    "payload/crackula_faces.json.gz": "4fba6c09cf358bf35ea03ac42004d815835f9720c75f7ada47469a21df98c1a4",
+    "payload/crackula_faces.py": "ed87a2b82b0f4555dbdaa403aac37478bf88573e937d681e8b3768c61e6bff2d",
+    "payload/crackula_flatline.py": "11f9e1a475ecd193d8473065628b6e52da5017b4832c8c96135f77aed3487965",
+    "payload/crackula_health.py": "3ad545993167d9f75ee7f40ec58f3abe05d6ef0aaa12dfc1a2eff58737b67195",
+    "payload/crackula_pet.json.gz": "b2be6ea79fbcce577a1343a418ddc747a37383b6ed73468d2798f59826be7f5b",
+    "payload/crackula_pet.py": "1ce2dc09e7eff8697514d440b67d232a9e77b9ccb9b6e7b9315f89e576313ea4"
+  },
+  "version": "1.0.0"
+}

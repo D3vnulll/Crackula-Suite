@@ -1,0 +1,16 @@
+# Keep runtime data and private device files out of the repository.
+__pycache__/
+*.py[cod]
+*.toml
+*.key
+*.pem
+*.token
+.env*
+*.pcap*
+*.log
+*.tar*
+*.zip
+!Crackula-Community.zip
+*.cmd
+state.json
+changes/
