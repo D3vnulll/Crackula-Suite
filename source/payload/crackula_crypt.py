@@ -3,8 +3,10 @@
 from flask import Response, render_template_string
 import pwnagotchi.plugins as plugins
 
-NAV = dict(crypt="The Crypt", faces="Face Studio", pet="Cyber Tamagotchi",
-           clock="Clock", health="Vitals", battery="PiSugar", flatline="Flatline")
+NAV = dict(crypt="The Crypt", pager="Paper Pager", faces="Face Studio",
+           psv="PSV history", comic="Crypt Comic", drop="Dead Drop", night_watch="Night Watch",
+           cartridges="Cursed Cartridges", layout="Display Layout", flatline="Flatline",
+           pet="Cyber Tamagotchi", ai="AUTO / AI Control", clock="Clock", health="Vitals", battery="PiSugar")
 SHELL = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,6 +29,9 @@ button,input,select{font:inherit;padding:9px 13px;border:1px solid #625476;backg
 button,select{cursor:pointer}button{background:#ff9588;color:#210e20;border-color:transparent;font-weight:700}
 button:hover{background:#ffc796}button:disabled{opacity:.5;cursor:default}code,pre{color:#b1efd2;white-space:pre-wrap;overflow-wrap:anywhere}
 progress{width:100%;accent-color:#e8a4ff}img{image-rendering:pixelated;max-width:100%;display:block}
+textarea{width:100%;border:1px solid #625476;background:#2c243e;border-radius:8px;color:#fff;padding:10px;font:inherit}
+.panel+.panel:not(.grid > *){margin-top:14px}.panel{overflow-wrap:anywhere}button.secondary{color:#edd8ff;background:#40334e}
+.notice{color:#b1efd2;margin:14px 0}.notice:empty{display:none}.row>*{min-width:0}nav{max-width:100%}
 .art{padding:12px;background:#efe8d7;border-radius:9px;margin:10px 0 14px}
 .art img{mix-blend-mode:multiply;margin:auto}strong{color:#fff}summary{cursor:pointer;color:#ecd1fa}
 table{width:100%;text-align:left;font:14px/2 monospace}td{border-top:1px solid #493e56}
@@ -35,7 +40,7 @@ table{width:100%;text-align:left;font:14px/2 monospace}td{border-top:1px solid #
 <body><header><a class="brand" href="/plugins">CRACKULA</a>
 <nav>{% for key,name in links %}<a href="/plugins/crackula_{{ key }}"{% if name==title %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav></header>
 <main><h1>{{ title }}</h1>"""
-END = """<footer>Crackula Community 1.0 &nbsp; / &nbsp; <a href="/plugins">All Pwnagotchi plugins</a></footer>
+END = """<footer>Crackula Community 1.1 &nbsp; / &nbsp; <a href="/plugins">All Pwnagotchi plugins</a></footer>
 </main></body></html>"""
 
 
@@ -54,7 +59,7 @@ def page(key, template, **data):
 
 class TheCrypt(plugins.Plugin):
     __author__ = "Crackula Community"
-    __version__ = "1.0.0"
+    __version__ = "1.1.0"
     __license__ = "GPL3"
     __description__ = "The Crypt | Dashboard for the installed Community plugins"
 
@@ -66,6 +71,14 @@ class TheCrypt(plugins.Plugin):
             "health": "Inspect memory, storage, temperature and uptime.",
             "battery": "Check charge level and external power on PiSugar.",
             "flatline": "Track the age of your last backup and restore test.",
+            "pager": "Group and resolve local alerts on this device.",
+            "psv": "Review existing saved session times and totals.",
+            "comic": "Make a three-panel strip from recent activity.",
+            "drop": "Leave a note or plain-text file for 15 minutes.",
+            "night_watch": "Keep a local feed of events, discussions and challenges.",
+            "cartridges": "Preview, load and share data-only presets. Play a memory game.",
+            "layout": "Place display widgets for AUTO, PSV and MANU.",
+            "ai": "Check the current mode and AI setting. Read-only.",
         }
         return page("crypt", DASHBOARD, descriptions=descriptions)
 

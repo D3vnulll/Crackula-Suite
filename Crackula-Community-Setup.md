@@ -1,6 +1,6 @@
 # Crackula Community · Setup guide
 
-**One ZIP installs any combination of the seven Community plugins.** Run it directly with Python. Keep the ZIP intact. The same file can make a smaller ZIP on your PC.
+**One ZIP installs any combination of the 15 Community plugins.** Run it directly with Python. Keep the ZIP intact. The same file can make a smaller ZIP on your PC.
 
 This edition includes the local artwork and selected display, pet and health features. It starts with fresh settings. Read `CONTENTS.md` inside the ZIP for what changed and what stays private. A custom ZIP may contain fewer plugins. Its `--list` output is definitive.
 
@@ -8,19 +8,27 @@ This edition includes the local artwork and selected display, pet and health fea
 
 | Name for the installer | What you get |
 |---|---|
-| `crypt` | The Crypt dashboard links to the other loaded Community pages. Optional. |
-| `faces` | Face Studio with 15 themes, 25 native expressions each and expanded portraits |
-| `pet` | Cyber Tamagotchi with 17 pets, training, levels and six rooms |
-| `clock` | Local clock and calendar on the screen and web |
-| `health` | Vitals with temperature, memory use, free disk space and uptime |
-| `battery` | PiSugar status on demand. Requires an existing local PiSugar service for readings. |
-| `flatline` | Dates of successful backups and restore tests, entered by hand |
+| `pager` | **Paper Pager** · Post local alerts, group repeats and resolve incidents. Keeps 50 items. |
+| `faces` | **Face Studio** · Preview 15 themes, remap 25 native expressions and apply them to the screen. |
+| `psv` | **PSV history** · Read existing session dates, durations and cycle counts. No scanning or network records. |
+| `comic` | **Crypt Comic** · Three local activity panels, a scene editor and PNG download. |
+| `drop` | **Dead Drop** · Five temporary notes or UTF-8 text files in the existing web interface. |
+| `night_watch` | **Night Watch** · Local events, challenges and discussions. No Discord bot. |
+| `cartridges` | **Cursed Cartridges** · Import, preview, export and load data-only presets. Includes a memory game. |
+| `layout` | **Display Layout** · Drag supported widgets or enter pixel coordinates. Separate AUTO, PSV and MANU profiles. |
+| `flatline` | **Flatline** · Backup and restore-test reminders with manually recorded dates. |
+| `pet` | **Cyber Tamagotchi** · 17 pets, six rooms, training and levels. Saves in the browser. |
+| `ai` | **AUTO / AI Control** · Read-only mode and configuration status. No mode or model changes. |
+| `crypt` | **The Crypt** · Optional dashboard for installed modules. |
+| `clock` | **Clock** · Date and time on screen and web. |
+| `health` | **Vitals** · CPU temperature, memory use, free storage and uptime. |
+| `battery` | **PiSugar** · Power and charge from the existing local daemon. |
 
 Each plugin works independently. Include `crypt` if you want a common landing page. Choose `faces,pet` if you only want the artwork and game.
 
 ### Optional · Create a smaller ZIP with checkboxes
 
-Open the separate **Crackula-Plugin-Picker.html** file in Chrome or Edge. It contains the full Community payload and works offline. Select the plugins you want and click **Save installer ZIP**. The resulting ZIP is ready to copy to the Pi. Keep the checksum shown on the page to compare after transfer. No Python installation is needed on the PC for this method.
+Open the separate **Crackula-Plugin-Picker.html** file in Chrome or Edge. It contains the full Community payload and works offline. Choose **11 Suite pages** to select the original page list, use **Select all** for the full Community edition, or tick individual modules. Click **Save installer ZIP**. The resulting ZIP is ready to copy to the Pi. Keep the checksum shown on the page to compare after transfer. No Python installation is needed on the PC for this method.
 
 ### Optional · Create a smaller ZIP in PowerShell
 
@@ -44,6 +52,7 @@ The result contains the installer, documentation, license and **only the selecte
 Use a working Pwnagotchi with a Python custom-plugin loader, a configured `/etc/pwnagotchi/config.toml`, and a web interface you can already access. This package does not set up the operating system, network or web login. Use a private, trusted connection. Keep a separate backup of the receiving Pi before installing.
 
 - Use the Python interpreter for that Pwnagotchi installation. Python 3.11+ includes a TOML reader. Older Python 3.7+ needs `tomli` or `toml` already available. The plugins use the existing Flask and Pwnagotchi packages. Face Studio uses Pillow.
+- Web forms use the host’s existing authentication, Flask-WTF and CSRF protection. Use a configured authenticated interface. Writes need access to `/var/lib/crackula-community/pages/`. This folder holds private receiver-side data. It stays outside this package.
 - The installer follows `main.custom_plugins` under `/etc/pwnagotchi/`, `/usr/local/share/pwnagotchi/` or `/opt/pwnagotchi/`. An absent or empty setting uses `/usr/local/share/pwnagotchi/custom-plugins`. Review the dry run if your image uses different defaults. Symlinked paths are declined.
 - Standard Pwnagotchi plugin APIs are required. The reference build is the customized 1.8.5 installation used to create this edition. Other forks, layouts and service names can differ. See the upstream [plugin loader](https://github.com/jayofelony/pwnagotchi/blob/master/pwnagotchi/plugins/__init__.py), [default settings](https://github.com/jayofelony/pwnagotchi/blob/master/pwnagotchi/defaults.toml) and [web handler](https://github.com/jayofelony/pwnagotchi/blob/master/pwnagotchi/ui/web/handler.py).
 - Avoid changing the configuration or switching profiles during installation. Only the active `config.toml` is edited. Profile managers can replace it.
@@ -83,7 +92,7 @@ sudo python3 Crackula-Community.zip --only faces,clock
 sudo python3 Crackula-Community.zip
 ```
 
-Pressing Enter after entering a valid selection installs it. Add `--dry-run` to preview a menu selection. Rerunning the same selection leaves matching files in place. Adding a plugin later keeps all previous selections. The installer will stop if existing files differ or a selected plugin is explicitly disabled.
+Pressing Enter after entering a valid selection installs it. Add `--dry-run` to preview a menu selection. Rerunning the same selection leaves matching files in place. Adding a plugin later keeps all previous selections. Version 1.1 can upgrade the unmodified Community 1.0 modules it recognizes by checksum. Check the upgrade count in the dry run. The installer stops on unknown file changes or explicitly disabled modules. It never replaces the original all-in-one Suite.
 
 ## 4 · Activate and check
 
@@ -96,7 +105,16 @@ systemctl is-active pwnagotchi
 
 Open **Plugins** in the receiving Pi's usual web interface. Follow `crackula_crypt` or any installed `crackula_*` link. Direct paths use `/plugins/crackula_faces`, `/plugins/crackula_pet` and the other names in the table with the same prefix.
 
-- **Faces** · Open a card and compare the expanded frames. Previewing a collection changes only the gallery. To use it on the device, change the existing `theme` line inside `[main.plugins.crackula_faces]` in `config.toml` to the value shown by the gallery. Optional integer settings `x`, `y` and `width` adjust placement. The default uses the original face position and up to 126 pixels of width. Restart after edits. Native expressions with identical text share the first matching image.
+See the original-to-Community path table in `CONTENTS.md`. These plugins do not take over the existing controller’s URLs.
+
+- **Paper Pager and Night Watch** · Post alerts or community entries through the device web interface. Reopen an existing title while it is active to group updates. Resolve or close entries from the history list. Each module retains its last 50 items on this Pi. Other authorized web users can see them.
+- **Face Studio** · Select a theme and choose Preview theme. Pick an expression on any card and choose Apply. Changes take effect on the next display refresh. Reset mappings restores the native choices when applied. The web preference takes precedence over the configured default. Identical native text expressions share the first matching image. Default coordinates come from the original widget. Optional integer `x`, `y` and `width` options adjust placement. Display Layout overrides saved coordinates for the current mode.
+- **PSV history** · Open `/plugins/crackula_psv#history`. It reads up to 100 existing summaries from `/var/lib/pwnagotchi-passive/survey.json` on this device. Use the date filter and Newer or Older links. No original archive is included. Missing data gives an empty page with an explanation. This viewer does not scan or save new surveys.
+- **Crypt Comic** · Use the last three Community actions or choose your own scenes. Select Save PNG to download your strip. Install Face Studio for pixel portraits.
+- **Dead Drop** · Enter a note or load a UTF-8 text file up to 4,096 characters. Another browser signed into this same interface can download the text within 15 minutes. Files are delivered as plain text. All authorized users can access the inbox. Keep secrets out. A restart clears the inbox.
+- **Cursed Cartridges** · Select a preset or import Community JSON. Only the theme, palette and memory game difficulty are accepted. Use Load cartridge to apply, or export the selection as JSON. With Face Studio installed, loading a cartridge also changes its theme.
+- **Display Layout** · Choose the profile to edit, move a box or enter coordinates, then save. AUTO includes the AI display label. Positions take effect on a matching display refresh. Face, name, mode, uptime, status and Community clock widgets appear if available. Restore defaults removes only the selected layout.
+- **AUTO / AI Control** · Check the last reported screen mode and configuration flag. This page is read-only. Unknown indicates that the host has not provided the corresponding value.
 - **Clock** · Set `display = false` in `[main.plugins.crackula_clock]` for web-only mode. Optional `x` and `y` set the top-left display position in pixels. If widgets overlap, adjust them for your layout and restart.
 - **Pet** · Choose a companion, use Train and refresh. Progress should remain in the same browser. Flatline dates use the same local storage model. Devices served at the same browser origin share that storage. Use separate browser profiles if you reuse an address. Private browsing may discard saves.
 - **Vitals and PiSugar** · Missing sensors show as unavailable. Vitals keeps up to 60 readings in memory while its page is used. PiSugar makes a read-only query to the loopback daemon on port 8423. Neither module changes power settings.
@@ -111,7 +129,7 @@ sudo python3 Crackula-Community.zip --undo
 sudo systemctl restart pwnagotchi
 ```
 
-Undo checks the recorded file hashes. It restores the prior config and removes only files created by that install. Modified files or unrelated config edits stop automatic undo. For manual recovery, compare the numbered private record under `/var/lib/crackula-community/changes/` with your current setup. Keep later settings and remove only the corresponding Community tables and files. If power failed during installation, inspect the latest record and `before.toml` before retrying. Empty directories may remain.
+Undo checks the recorded file hashes. It restores the prior config, restores any upgraded Community 1.0 files and removes only files created by that install. Runtime page data remains private on the Pi. Modified files or unrelated config edits stop automatic undo. For manual recovery, compare the numbered private record under `/var/lib/crackula-community/changes/` with your current setup. Keep later settings and remove only the corresponding Community tables and files. If power failed during installation, inspect the latest record and `before.toml` before retrying. Empty directories may remain.
 
 **Keep recovery records private.** They include a copy of the receiving Pi's configuration, which may contain secrets. Undo retains these records on that Pi. To remove browser saves, use Flatline's Clear buttons or clear the device site's storage, which may also clear other web preferences.
 

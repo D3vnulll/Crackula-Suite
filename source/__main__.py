@@ -19,6 +19,24 @@ CATALOG = {
     "health": "Vitals             Temperature, memory, storage and uptime",
     "battery": "PiSugar            Read-only local battery status",
     "flatline": "Flatline           Backup and restore-test reminders",
+    "pager": "Paper Pager        Local alerts and incident history",
+    "psv": "PSV history        Read-only session summaries",
+    "comic": "Crypt Comic        Three-panel strips with PNG download",
+    "drop": "Dead Drop          Expiring notes and text files",
+    "night_watch": "Night Watch        Local events, challenges and discussions",
+    "cartridges": "Cursed Cartridges  Data-only presets and memory game",
+    "layout": "Display Layout     Drag widgets and save per-mode positions",
+    "ai": "AUTO / AI Control  Read-only mode and configuration status",
+}
+# Only an exact Community 1.0 file may be upgraded in place.
+LEGACY_FILES = {
+    "crackula_battery.py": "4b1d30782cfb941dfb72ed2b2105892f464d1630f94c0e6ad331fbfa651ff440",
+    "crackula_clock.py": "cc114551f1786647520de67b3d60ea44422e180653c2a2e623d3b0047547b94c",
+    "crackula_crypt.py": "e31c4906e3eed6315f022c24fbf852a3075dc2c998ac4a7198deed1402f66c51",
+    "crackula_faces.py": "ed87a2b82b0f4555dbdaa403aac37478bf88573e937d681e8b3768c61e6bff2d",
+    "crackula_flatline.py": "11f9e1a475ecd193d8473065628b6e52da5017b4832c8c96135f77aed3487965",
+    "crackula_health.py": "3ad545993167d9f75ee7f40ec58f3abe05d6ef0aaa12dfc1a2eff58737b67195",
+    "crackula_pet.py": "1ce2dc09e7eff8697514d440b67d232a9e77b9ccb9b6e7b9315f89e576313ea4"
 }
 DOCS = ["__main__.py", "SETUP.md", "CONTENTS.md", "COPYING.txt"]
 DEFAULT = "/usr/local/share/pwnagotchi/custom-plugins"
@@ -51,7 +69,7 @@ def read_package(path):
         index = json.loads(z.read("manifest.json"))
         keys = [k for k in CATALOG if k in index["selection"]]
         expected = members(keys)
-        if not keys or index["selection"] != keys or index["version"] != "1.0.0":
+        if not keys or index["selection"] != keys or index["version"] != "1.1.0":
             raise Stop("Unknown package version or selection.")
         if sorted(z.namelist()) != sorted(expected + ["manifest.json"]) or sorted(index["sha256"]) != sorted(expected):
             raise Stop("Unexpected or missing package files.")
@@ -69,7 +87,7 @@ def write_package(path, choices, data):
     if path.suffix.lower() != ".zip":
         raise Stop("Use an output filename ending in .zip.")
     selection = {n: data[n] for n in members(choices)}
-    index = dict(version="1.0.0", selection=choices, sha256={k: digest(v) for k, v in selection.items()})
+    index = dict(version="1.1.0", selection=choices, sha256={k: digest(v) for k, v in selection.items()})
     selection["manifest.json"] = (json.dumps(index, indent=2, sort_keys=True) + "\n").encode()
     with zipfile.ZipFile(str(path), "x") as archive:
         for name, raw in selection.items():
@@ -256,23 +274,31 @@ def deploy(root, choices, data, dry):
     if target.exists() and not target.is_dir():
         raise Stop("Configured plugin path is not a directory.")
     pending = {}
+    prior = {}
     for key in choices:
         for member in files_for(key):
             p = target / PurePosixPath(member).name
             check_file(p)
             if p.exists():
-                if p.read_bytes() != data[member]:
+                original = p.read_bytes()
+                if original == data[member]:
+                    continue
+                if digest(original) != LEGACY_FILES.get(p.name):
                     raise Stop("Existing file differs. Nothing overwritten at " + str(p))
-            else:
-                pending[p] = data[member]
+                prior[p] = original
+            pending[p] = data[member]
     print("Selection:", ", ".join(choices), "\nDestination:", target)
-    print("New files:", len(pending), "| Config update:", "yes" if raw != edited else "no")
+    print("New files:", len(pending)-len(prior), "| Upgrades:", len(prior),
+          "| Config update:", "yes" if raw != edited else "no")
     if dry or (not pending and raw == edited):
         print("No changes made.")
         return
     entry = private_journal(root)
     journal = dict(directory=folder, before=digest(raw), after=digest(edited),
-                   created={p.name: digest(b) for p, b in pending.items()})
+                   created={p.name: digest(b) for p, b in pending.items() if p not in prior},
+                   upgraded={p.name: digest(pending[p]) for p in prior})
+    for path, content in prior.items():
+        (entry / (path.name + ".previous")).write_bytes(content)
     # The directory and backup stay private on this Pi and never enter a custom ZIP.
     with (entry / "before.toml").open("xb") as f:
         os.chmod(str(entry / "before.toml"), 0o600)
@@ -284,7 +310,9 @@ def deploy(root, choices, data, dry):
     try:
         target.mkdir(parents=True, exist_ok=True)
         for p, b in sorted(pending.items(), key=lambda pair: pair[0].suffix == ".py"):
-            atomic(p, b, new=True)
+            if p in prior and (p.is_symlink() or p.read_bytes() != prior[p]):
+                raise Stop("A plugin changed while updating.")
+            atomic(p, b, new=p not in prior)
             created.append(p)
         if conf.read_bytes() != raw:
             raise Stop("Configuration changed during install. Please retry.")
@@ -295,8 +323,11 @@ def deploy(root, choices, data, dry):
         if edited != raw and conf.read_bytes() == edited:
             atomic(conf, raw)
         for p in reversed(created):
-            if p.is_file() and not p.is_symlink() and digest(p.read_bytes()) == journal["created"][p.name]:
-                p.unlink()
+            if p.is_file() and not p.is_symlink() and p.read_bytes() == pending[p]:
+                if p in prior:
+                    atomic(p, prior[p])
+                else:
+                    p.unlink()
         raise
     print("Installed. Private recovery directory:", entry)
     print("Restart Pwnagotchi when ready. Open Plugins in the device web interface.")
@@ -328,12 +359,23 @@ def undo(root, dry):
             if digest(path.read_bytes()) != checksum:
                 raise Stop("Modified plugin file. Undo cancelled at " + str(path))
             paths.append(path)
-    print("Undo installation", entry.name, "| Files to remove:", len(paths))
+    restore = {}
+    for name, checksum in journal.get("upgraded", {}).items():
+        if name not in LEGACY_FILES or name in journal["created"]:
+            raise Stop("Unexpected upgrade record.")
+        path = safe(root, folder + "/" + name)
+        prior = (entry / (name + ".previous")).read_bytes()
+        if digest(prior) != LEGACY_FILES[name] or digest(path.read_bytes()) not in (checksum, LEGACY_FILES[name]):
+            raise Stop("Plugin or recovery copy changed. Undo cancelled.")
+        restore[path] = prior
+    print("Undo installation", entry.name, "| Files to remove:", len(paths), "| Restore:", len(restore))
     if dry:
         print("No changes made.")
         return
     if conf.read_bytes() != original:
         atomic(conf, original)
+    for path, prior in restore.items():
+        atomic(path, prior)
     for p in paths:
         p.unlink()
     (entry / "undone").touch()
@@ -341,7 +383,7 @@ def undo(root, dry):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Crackula Community 1.0 | Offline installer")
+    parser = argparse.ArgumentParser(description="Crackula Community 1.1 | Offline installer")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--all", action="store_true", help="select everything present in this ZIP")
     mode.add_argument("--only", metavar="NAMES", help="comma-separated selection")
