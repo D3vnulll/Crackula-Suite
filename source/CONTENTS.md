@@ -8,19 +8,21 @@ Open **Crackula-Plugin-Picker.html** locally and choose **11 Suite pages** to se
 
 | Page | Original path | Community path | What you get |
 |---|---|---|---|
-| **Paper Pager** | `/plugins/crackula_suite/pager` | `/plugins/crackula_pager` | Post local alerts, group repeats and resolve incidents. Keeps 50 items. |
-| **Face Studio** | `/plugins/crackula_suite/studio` | `/plugins/crackula_faces` | Preview 15 themes, remap 25 native expressions and apply them to the screen. |
-| **PSV history** | `/plugins/passive_survey#history` | `/plugins/crackula_psv#history` | Read existing session dates, durations and cycle counts. No scanning or network records. |
-| **Crypt Comic** | `/plugins/crackula_suite/comic` | `/plugins/crackula_comic` | Three local activity panels, a scene editor and PNG download. |
-| **Dead Drop** | `/plugins/crackula_suite/drop` | `/plugins/crackula_drop` | Five temporary notes or UTF-8 text files in the existing web interface. |
-| **Night Watch** | `/plugins/crackula_suite/night-watch` | `/plugins/crackula_night_watch` | Local events, challenges and discussions. No Discord bot. |
-| **Cursed Cartridges** | `/plugins/crackula_suite/cartridges` | `/plugins/crackula_cartridges` | Import, preview, export and load data-only presets. Includes a memory game. |
-| **Display Layout** | `/plugins/crackula_suite/layout` | `/plugins/crackula_layout` | Drag supported widgets or enter pixel coordinates. Separate AUTO, PSV and MANU profiles. |
-| **Flatline** | `/plugins/crackula_suite/flatline` | `/plugins/crackula_flatline` | Backup and restore-test reminders with manually recorded dates. |
-| **Cyber Tamagotchi** | `/plugins/crackula_suite/tamagotchi` | `/plugins/crackula_pet` | 17 pets, six rooms, training and levels. Saves in the browser. |
-| **AUTO / AI Control** | `/plugins/crackula_suite/ai` | `/plugins/crackula_ai` | Read-only mode and configuration status. No mode or model changes. |
+| [Paper Pager](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/pager/README.md) | `/plugins/crackula_suite/pager` | `/plugins/crackula_pager` | Post local alerts, group repeats and resolve incidents. Keeps 50 items. |
+| [Face Studio](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/faces/README.md) | `/plugins/crackula_suite/studio` | `/plugins/crackula_faces` | Preview 15 themes, remap 25 native expressions and apply them to the screen. |
+| [PSV history](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/psv/README.md) | `/plugins/passive_survey#history` | `/plugins/crackula_psv#history` | Read existing session dates, durations and cycle counts. No scanning or network records. |
+| [Crypt Comic](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/comic/README.md) | `/plugins/crackula_suite/comic` | `/plugins/crackula_comic` | Three local activity panels, a scene editor and PNG download. |
+| [Dead Drop](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/drop/README.md) | `/plugins/crackula_suite/drop` | `/plugins/crackula_drop` | Five temporary notes or UTF-8 text files in the existing web interface. |
+| [Night Watch](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/night_watch/README.md) | `/plugins/crackula_suite/night-watch` | `/plugins/crackula_night_watch` | Local events, challenges and discussions. No Discord bot. |
+| [Cursed Cartridges](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/cartridges/README.md) | `/plugins/crackula_suite/cartridges` | `/plugins/crackula_cartridges` | Import, preview, export and load data-only presets. Includes a memory game. |
+| [Display Layout](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/layout/README.md) | `/plugins/crackula_suite/layout` | `/plugins/crackula_layout` | Drag supported widgets or enter pixel coordinates. Separate AUTO, PSV and MANU profiles. |
+| [Flatline](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/flatline/README.md) | `/plugins/crackula_suite/flatline` | `/plugins/crackula_flatline` | Backup and restore-test reminders with manually recorded dates. |
+| [Cyber Tamagotchi](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/pet/README.md) | `/plugins/crackula_suite/tamagotchi` | `/plugins/crackula_pet` | 17 pets, six rooms, training and levels. Saves in the browser. |
+| [AUTO / AI Control](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/ai/README.md) | `/plugins/crackula_suite/ai` | `/plugins/crackula_ai` | Read-only mode and configuration status. No mode or model changes. |
 
 ## Changes in 1.1
+
+The [plugin catalog](https://github.com/D3vnulll/Crackula-Suite#plugin-catalog) now links to 15 illustrated guides. Select a page name above for a walkthrough, examples and troubleshooting. The screenshots use demo data and stay outside the installer.
 
 Paper Pager, PSV history, Crypt Comic, Dead Drop, Night Watch, Cursed Cartridges, Display Layout and the read-only AUTO / AI page join the seven plugins from 1.0. Face Studio can now save its theme and expression mappings on the receiving Pi. The optional dashboard, Clock, Vitals and PiSugar round out the set.
 

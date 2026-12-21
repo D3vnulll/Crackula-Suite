@@ -17,9 +17,9 @@
     "ai"
   ],
   "sha256": {
-    "CONTENTS.md": "ef0806df3135ebf9a38d8bccc755bdd45b254f6e506e0c387805f86edc2c284e",
+    "CONTENTS.md": "1459cd793570d2a2f44f2352e511c1347269a192b3ec284736a08d7621a6ba4c",
     "COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
-    "SETUP.md": "7e618c937623e9ac319638188a29ca6f6b838d257d72b78cd92231e206965dd5",
+    "SETUP.md": "9167f1008f24853b792296ade142f9836335a600431a8d1706150defcf6644a0",
     "__main__.py": "48a9eef3b0551a466de45d5f6aa3fa47009685f871f77d558b1972a0abfc3308",
     "payload/crackula_ai.py": "cc3b7bcf65b9d4dc58c4c09cd103d42b9558132ba27ca3b5d341fc122ce447bd",
     "payload/crackula_battery.py": "68e510493db45d316397dd6ac8cd6ff690d139a01b419fce45aa5f4b1e334ceb",

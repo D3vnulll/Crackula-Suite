@@ -6,23 +6,25 @@ This edition includes the local artwork and selected display, pet and health fea
 
 ## 1 · Pick your plugins
 
+Select a plugin name for its illustrated guide on GitHub. The guides use demo data. The installer and picker work offline without downloading the images.
+
 | Name for the installer | What you get |
 |---|---|
-| `pager` | **Paper Pager** · Post local alerts, group repeats and resolve incidents. Keeps 50 items. |
-| `faces` | **Face Studio** · Preview 15 themes, remap 25 native expressions and apply them to the screen. |
-| `psv` | **PSV history** · Read existing session dates, durations and cycle counts. No scanning or network records. |
-| `comic` | **Crypt Comic** · Three local activity panels, a scene editor and PNG download. |
-| `drop` | **Dead Drop** · Five temporary notes or UTF-8 text files in the existing web interface. |
-| `night_watch` | **Night Watch** · Local events, challenges and discussions. No Discord bot. |
-| `cartridges` | **Cursed Cartridges** · Import, preview, export and load data-only presets. Includes a memory game. |
-| `layout` | **Display Layout** · Drag supported widgets or enter pixel coordinates. Separate AUTO, PSV and MANU profiles. |
-| `flatline` | **Flatline** · Backup and restore-test reminders with manually recorded dates. |
-| `pet` | **Cyber Tamagotchi** · 17 pets, six rooms, training and levels. Saves in the browser. |
-| `ai` | **AUTO / AI Control** · Read-only mode and configuration status. No mode or model changes. |
-| `crypt` | **The Crypt** · Optional dashboard for installed modules. |
-| `clock` | **Clock** · Date and time on screen and web. |
-| `health` | **Vitals** · CPU temperature, memory use, free storage and uptime. |
-| `battery` | **PiSugar** · Power and charge from the existing local daemon. |
+| `pager` | [Paper Pager](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/pager/README.md) · Post local alerts, group repeats and resolve incidents. Keeps 50 items. |
+| `faces` | [Face Studio](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/faces/README.md) · Preview 15 themes, remap 25 native expressions and apply them to the screen. |
+| `psv` | [PSV history](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/psv/README.md) · Read existing session dates, durations and cycle counts. No scanning or network records. |
+| `comic` | [Crypt Comic](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/comic/README.md) · Three local activity panels, a scene editor and PNG download. |
+| `drop` | [Dead Drop](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/drop/README.md) · Five temporary notes or UTF-8 text files in the existing web interface. |
+| `night_watch` | [Night Watch](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/night_watch/README.md) · Local events, challenges and discussions. No Discord bot. |
+| `cartridges` | [Cursed Cartridges](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/cartridges/README.md) · Import, preview, export and load data-only presets. Includes a memory game. |
+| `layout` | [Display Layout](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/layout/README.md) · Drag supported widgets or enter pixel coordinates. Separate AUTO, PSV and MANU profiles. |
+| `flatline` | [Flatline](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/flatline/README.md) · Backup and restore-test reminders with manually recorded dates. |
+| `pet` | [Cyber Tamagotchi](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/pet/README.md) · 17 pets, six rooms, training and levels. Saves in the browser. |
+| `ai` | [AUTO / AI Control](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/ai/README.md) · Read-only mode and configuration status. No mode or model changes. |
+| `crypt` | [The Crypt](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/crypt/README.md) · Optional dashboard for installed modules. |
+| `clock` | [Clock](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/clock/README.md) · Date and time on screen and web. |
+| `health` | [Vitals](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/health/README.md) · CPU temperature, memory use, free storage and uptime. |
+| `battery` | [PiSugar](https://github.com/D3vnulll/Crackula-Suite/blob/main/docs/plugins/battery/README.md) · Power and charge from the existing local daemon. |
 
 Each plugin works independently. Include `crypt` if you want a common landing page. Choose `faces,pet` if you only want the artwork and game.
 
